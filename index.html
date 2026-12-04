@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>CivicSignal | Community Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a href="#" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Civic<span class="brand-highlight">Signal</span></span>
+      </a>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="side-nav">
+        <a href="#dashboard" class="nav-link active">▦ <span>Dashboard</span></a>
+        <a href="#reports" class="nav-link">◉ <span>Community Reports</span></a>
+        <a href="#patterns" class="nav-link">✳ <span>Pattern Finder</span></a>
+        <a href="#research" class="nav-link">◎ <span>Civic Research</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator">
+          <span class="online-dot"></span>
+          <span>Prototype mode</span>
+        </div>
+        <p class="sidebar-note">Small voices. Bigger signals.</p>
+        <p class="copyright">© 2026 CivicSignal</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">COMMUNITY INTELLIGENCE PLATFORM</p>
+          <h1>Good day, Citizen <span>✦</span></h1>
+          <p class="subtitle">Let's make our neighbourhood better, together.</p>
+        </div>
+        <a href="#report-form" class="top-report-btn">＋ Report an issue</a>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="welcome-content">
+          <span class="banner-tag">YOUR COMMUNITY MATTERS</span>
+          <h2>Every concern carries a signal.</h2>
+          <p>Report local issues. Discover patterns. Turn community voices into meaningful insights.</p>
+          <a href="#report-form" class="banner-button">Share a concern <span>→</span></a>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="signal-core">✳</div>
+          <span class="signal-point point-one"></span>
+          <span class="signal-point point-two"></span>
+          <span class="signal-point point-three"></span>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>Community at a glance</h2>
+          </div>
+          <span class="demo-label">DEMO DATA</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon teal">◉</div>
+            <p>Total reports</p>
+            <h3 id="totalReports">0</h3>
+            <span class="stat-caption">Community submissions</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon orange">⌁</div>
+            <p>Open issues</p>
+            <h3 id="openReports">0</h3>
+            <span class="stat-caption">Awaiting attention</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon purple">✳</div>
+            <p>Categories</p>
+            <h3 id="categoryCount">0</h3>
+            <span class="stat-caption">Types of civic concerns</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Resolved</p>
+            <h3 id="resolvedReports">0</h3>
+            <span class="stat-caption">Marked as resolved</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="report-form" class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE YOUR VOICE HEARD</p>
+            <h2>Report a civic issue</h2>
+            <p class="section-description">Tell us what's happening in your neighbourhood.</p>
+          </div>
+        </div>
+
+        <form id="issueForm" class="form-card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="issueTitle">Issue title *</label>
+              <input id="issueTitle" type="text" placeholder="e.g. Broken streetlight" maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+              <label for="issueCategory">Category *</label>
+              <select id="issueCategory" required>
+                <option value="">Select a category</option>
+                <option value="Roads">Roads & potholes</option>
+                <option value="Water">Water & drainage</option>
+                <option value="Waste">Waste & sanitation</option>
+                <option value="Electricity">Streetlights & electricity</option>
+                <option value="Public Spaces">Parks & public spaces</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="issueLocation">Location *</label>
+              <input id="issueLocation" type="text" placeholder="Area, street or landmark" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+              <label for="issuePriority">Priority</label>
+              <select id="issuePriority">
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="issueDescription">Describe the problem *</label>
+              <textarea id="issueDescription" rows="4" maxlength="500" placeholder="Explain what happened and how it affects the community..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p>Fields marked * are required.</p>
+            <button type="submit" class="primary-button">Submit report <span>→</span></button>
+          </div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="reports" class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COMMUNITY VOICES</p>
+            <h2>Recent reports</h2>
+            <p class="section-description">Explore the concerns shared by the community.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Search reports or locations...">
+          </div>
+
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All categories</option>
+            <option value="Roads">Roads</option>
+            <option value="Water">Water</option>
+            <option value="Waste">Waste</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Public Spaces">Public Spaces</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div id="reportsList" class="reports-grid"></div>
+        <p id="emptyState" class="empty-state" hidden>No reports found. Try another search or submit a new report.</p>
+      </section>
+
+      <section id="patterns" class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE BIGGER PICTURE</p>
+            <h2>AI Pattern Finder</h2>
+            <p class="section-description">Explore possible connections between community reports.</p>
+          </div>
+          <span class="demo-label">LOCAL DEMO</span>
+        </div>
+
+        <div class="pattern-panel">
+          <div class="pattern-intro">
+            <div class="pattern-symbol">✳</div>
+            <div>
+              <h3>Finding signals in the noise</h3>
+              <p>This prototype groups reports by category and location. Later, our AI will analyse descriptions to discover deeper connections.</p>
+            </div>
+          </div>
+          <div id="patternsList" class="patterns-list"></div>
+        </div>
+      </section>
+
+      <section id="research" class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">POWERED BY PUBLIC INFORMATION</p>
+            <h2>Civic Research Intelligence</h2>
+          </div>
+          <span class="coming-label">COMING SOON</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">◎</div>
+          <div class="research-content">
+            <h3>Beyond the report. Into the research.</h3>
+            <p>Olostep will help retrieve relevant public guidelines, civic resources and reference information. AI will use those sources to create research-backed civic insights.</p>
+            <div class="research-tags">
+              <span>Public information</span>
+              <span>Source links</span>
+              <span>AI-generated summaries</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="#" class="brand footer-brand">
+          <span class="brand-icon">C</span>
+          <span>Civic<span class="brand-highlight">Signal</span></span>
+        </a>
+        <p>Turning community voices into actionable insights.</p>
+        <span>Built for a better tomorrow.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
